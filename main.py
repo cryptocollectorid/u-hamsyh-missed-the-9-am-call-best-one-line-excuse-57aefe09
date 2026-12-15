@@ -10,24 +10,32 @@ import sys
 from pathlib import Path
 
 ENTRY = (
-    "Sorry — I was awake at 8:58, then blinked with ambition "
-    "and opened my eyes at 9:47 in yesterday's shirt."
+    "Sorry — I was awake at 8:58, negotiated with my alarm "
+    "like a hostage, and woke up at 9:47."
 )
 
 MIN_CHARS = 1
 MAX_CHARS = 120
 
 
-def main() -> int:
-    if not (MIN_CHARS <= len(ENTRY) <= MAX_CHARS):
-        print(
-            f"entry length {len(ENTRY)} outside gate "
-            f"{MIN_CHARS}-{MAX_CHARS} chars",
-            file=sys.stderr,
+def validate_entry(entry: str) -> str | None:
+    """Return an error message if *entry* breaks the gate, else None."""
+    if not (MIN_CHARS <= len(entry) <= MAX_CHARS):
+        return (
+            f"entry length {len(entry)} outside gate "
+            f"{MIN_CHARS}-{MAX_CHARS} chars"
         )
-        return 1
-    if "\n" in ENTRY:
-        print("entry must be a single line", file=sys.stderr)
+    if "\n" in entry or "\r" in entry:
+        return "entry must be a single line"
+    if entry != entry.strip():
+        return "entry must not have leading or trailing whitespace"
+    return None
+
+
+def main() -> int:
+    error = validate_entry(ENTRY)
+    if error is not None:
+        print(error, file=sys.stderr)
         return 1
 
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
