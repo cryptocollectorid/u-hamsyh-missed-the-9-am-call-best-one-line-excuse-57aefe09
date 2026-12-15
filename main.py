@@ -10,8 +10,8 @@ import sys
 from pathlib import Path
 
 ENTRY = (
-    "Sorry — I was awake at 8:58, negotiated with my alarm "
-    "like a hostage, and woke up at 9:47."
+    "Sorry — I was awake at 8:58, then blinked with ambition "
+    "and opened my eyes at 9:47 in yesterday's shirt."
 )
 
 MIN_CHARS = 1

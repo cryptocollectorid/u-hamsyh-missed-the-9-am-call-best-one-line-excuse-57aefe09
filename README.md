@@ -13,7 +13,7 @@ funny enough to forgive — no alarm, no traffic, no explanation needed.
 MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
-Writes the constant one-line entry (90 characters, within the 1–120 gate)
+Writes the constant one-line entry (104 characters, within the 1–120 gate)
 to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`).
 Python 3, standard library only, no network, no randomness — two runs
 write identical bytes.
